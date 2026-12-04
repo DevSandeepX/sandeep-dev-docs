@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}{{ topic.name }} | Sandeep.dev Docs{% endblock %}
+{% block body %}
+
+<h1>{{ topic.name }}</h1>
+
+<article class="markdown-content">
+    {{ content_html|safe }}
+</article>
+
+{% endblock %}

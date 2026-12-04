@@ -1,0 +1,150 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Home | Sandeep.dev Docs{% endblock %}
+
+{% block body %}
+
+<section class="relative overflow-hidden bg-slate-50 dark:bg-slate-950">
+
+    <!-- Background Glow -->
+    <div class="absolute -top-32 -right-20 w-96 h-96 bg-indigo-400/20 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-0 -left-20 w-80 h-80 bg-purple-400/10 rounded-full blur-3xl"></div>
+
+    <div class="relative max-w-7xl mx-auto px-6 py-6 lg:py-8">
+
+        <div class="grid lg:grid-cols-2 gap-14 items-center">
+
+            <!-- Left Content -->
+            <div>
+
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-100 dark:border-indigo-500/20 mb-7">
+
+                    <span class="w-2 h-2 rounded-full bg-green-500"></span>
+
+                    <span class="text-sm font-medium text-indigo-700 dark:text-indigo-400">
+                        Sandeep.dev is a free learning platform for developers.
+                    </span>
+
+                </div>
+
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight text-slate-900 dark:text-white">
+
+                    Learn.
+                    <span class="text-indigo-600 dark:text-indigo-400">
+                        Build.
+                    </span>
+                    <br>
+
+                    Grow Your
+                    <span class="text-indigo-600 dark:text-indigo-400">
+                        Skills.
+                    </span>
+
+                </h1>
+
+                <p class="mt-6 text-base sm:text-lg leading-8 text-slate-600 dark:text-slate-400 max-w-xl">
+
+                    Explore programming languages, frameworks and technologies
+                    with organized documentation, practical examples and
+                    easy-to-understand tutorials.
+
+                </p>
+
+                <!-- Buttons -->
+                <div class="flex flex-wrap items-center gap-4 mt-9">
+
+                    <a href="{% url 'documentation' %}"
+                       class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold transition shadow-lg shadow-indigo-600/20">
+
+                        Explore Documentation
+
+                        <svg class="w-5 h-5" fill="none"
+                             stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-width="2" stroke-linecap="round"
+                                  stroke-linejoin="round"
+                                  d="M5 12h14m-7-7 7 7-7 7"/>
+                        </svg>
+
+                    </a>
+
+                    <a href="/documentation/"
+                       class="px-6 py-3.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+
+                        Browse Technologies
+
+                    </a>
+
+                </div>
+
+                <!-- Stats -->
+                <div class="grid grid-cols-3 gap-6 mt-12 pt-8 border-t border-slate-200 dark:border-slate-800">
+
+                    <div>
+                        <h3 class="text-2xl font-bold text-slate-900 dark:text-white">
+                            10+
+                        </h3>
+                        <p class="text-sm text-slate-500 mt-1">Technologies</p>
+                    </div>
+
+                    <div>
+                        <h3 class="text-2xl font-bold text-slate-900 dark:text-white">
+                            100+
+                        </h3>
+                        <p class="text-sm text-slate-500 mt-1">Topics</p>
+                    </div>
+
+                    <div>
+                        <h3 class="text-2xl font-bold text-slate-900 dark:text-white">
+                            Free
+                        </h3>
+                        <p class="text-sm text-slate-500 mt-1">Learning</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Right Image -->
+            <div class="relative">
+
+                <div class="absolute inset-0 bg-indigo-500/10 blur-3xl rounded-full"></div>
+
+                <div class="relative bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-3 shadow-2xl shadow-slate-900/10">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1000&q=85"
+                        alt="Developer learning and documentation"
+                        class="w-full h-[300px] sm:h-[400px] object-cover rounded-2xl"
+                    >
+
+                    <!-- Floating Code Card -->
+                    <div class="absolute -bottom-6 -left-5 sm:-left-8 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl p-4 shadow-xl max-w-[220px]">
+
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="w-2.5 h-2.5 rounded-full bg-red-400"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-yellow-400"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-green-400"></span>
+                            <span class="text-xs text-slate-400 ml-1">hello.py</span>
+                        </div>
+
+                        <code class="text-sm leading-7">
+                            <span class="text-purple-500">print</span><span class="text-slate-700 dark:text-slate-200">(</span><br>
+                            <span class="text-green-600 dark:text-green-400 pl-3">"Hello Developer!"</span><br>
+                            <span class="text-slate-700 dark:text-slate-200">)</span>
+                        </code>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

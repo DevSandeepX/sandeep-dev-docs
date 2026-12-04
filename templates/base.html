@@ -1,0 +1,467 @@
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Sandeep.dev Docs{% endblock %}</title>
+    <link
+    href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.30.0/themes/prism-tomorrow.min.css"
+    rel="stylesheet"
+/>
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class'
+        };
+
+        const theme = localStorage.getItem('theme');
+
+        if (
+            theme === 'dark' ||
+            (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)
+        ) {
+            document.documentElement.classList.add('dark');
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+        }
+
+        .sidebar-scroll::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .sidebar-scroll::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 10px;
+        }
+
+        .markdown-content h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 2rem 0 1rem;
+}
+
+.markdown-content h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 2rem 0 1rem;
+}
+
+.markdown-content h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin: 1.5rem 0 0.75rem;
+}
+
+.markdown-content p {
+    line-height: 1.8;
+    margin-bottom: 1rem;
+}
+
+.markdown-content ul,
+.markdown-content ol {
+    padding-left: 1.5rem;
+    margin-bottom: 1.5rem;
+    list-style: disc;
+}
+
+.markdown-content li {
+    margin-bottom: 0.5rem;
+}
+
+.markdown-content pre {
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 1.25rem;
+    border-radius: 0.75rem;
+    overflow-x: auto;
+    margin: 1.5rem 0;
+}
+
+.markdown-content code {
+    background: #e2e8f0;
+    color: #4f46e5;
+    padding: 2px 5px;
+    border-radius: 4px;
+}
+
+.markdown-content pre code {
+    background: transparent;
+    color: inherit;
+    padding: 0;
+}
+
+.markdown-content blockquote {
+    border-left: 4px solid #6366f1;
+    padding: 1rem;
+    background: #eef2ff;
+    margin: 1.5rem 0;
+}
+
+.markdown-content a {
+    color: #6366f1;
+    text-decoration: underline;
+}
+
+.markdown-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5rem 0;
+}
+
+.markdown-content th,
+.markdown-content td {
+    border: 1px solid #cbd5e1;
+    padding: 0.75rem;
+    text-align: left;
+}
+
+.dark .markdown-content blockquote {
+    background: #1e1b4b;
+}
+
+.dark .markdown-content code:not(pre code) {
+    background: #1e293b;
+}
+
+.markdown-content pre {
+    position: relative;
+    background: #2d2d2d !important;
+    padding: 20px !important;
+    border-radius: 12px;
+    overflow-x: auto;
+    margin: 20px 0;
+}
+
+.markdown-content pre code {
+    background: transparent !important;
+    padding: 0 !important;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.markdown-content code:not(pre code) {
+    background: #e2e8f0;
+    color: #7c3aed;
+    padding: 3px 6px;
+    border-radius: 5px;
+    font-size: 0.9em;
+}
+
+.dark .markdown-content code:not(pre code) {
+    background: #1e293b;
+    color: #c4b5fd;
+}
+    </style>
+</head>
+
+<body class="bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+
+    <!-- Navbar -->
+    <header class="fixed top-0 inset-x-0 z-50 h-16 border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-950/95 backdrop-blur">
+
+        <div class="h-full px-4 lg:px-6 flex items-center justify-between">
+
+            <!-- Logo -->
+            <div class="flex items-center gap-3">
+
+                <button id="sidebarToggle"
+                    class="lg:hidden p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"
+                    aria-label="Toggle sidebar">
+
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-width="2"
+                            d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+
+                <a href="/" class="flex items-center gap-2">
+                    <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-lg">
+                        D
+                    </div>
+
+                    <span class="text-xl font-bold tracking-tight">
+                        Sandeep<span class="text-indigo-600">.dev</span>
+                    </span>
+                </a>
+
+            </div>
+
+            <!-- Search -->
+            <div class="hidden md:flex flex-1 max-w-md mx-8">
+
+                <div class="relative w-full">
+
+                    <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400"
+                        fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <circle cx="11" cy="11" r="7" stroke-width="2"/>
+                        <path d="m16 16 4 4" stroke-width="2"/>
+                    </svg>
+
+                    <input type="search"
+                        placeholder="Search documentation..."
+                        class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-transparent focus:border-indigo-500 outline-none text-sm placeholder:text-slate-400">
+
+                    <span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-400">
+                        Ctrl K
+                    </span>
+
+                </div>
+
+            </div>
+
+            <!-- Actions -->
+            <div class="flex items-center gap-3">
+
+               
+                <button id="themeToggle"
+                    aria-label="Toggle theme"
+                    class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800">
+
+                    <svg id="sunIcon" class="hidden w-5 h-5 text-amber-500"
+                        fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="4"/>
+                        <path stroke-linecap="round" stroke-width="2"
+                            d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2"/>
+                    </svg>
+
+                    <svg id="moonIcon" class="w-5 h-5"
+                        fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-width="2"
+                            d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/>
+                    </svg>
+
+                </button>
+
+            </div>
+
+        </div>
+    </header>
+
+
+    <!-- Mobile Overlay -->
+    <div id="sidebarOverlay"
+        class="hidden fixed inset-0 bg-black/40 z-40 lg:hidden">
+    </div>
+
+
+    <!-- Sidebar -->
+    <aside id="sidebar"
+        class="fixed top-16 bottom-0 left-0 z-40 w-72
+        bg-slate-50 dark:bg-slate-950
+        border-r border-slate-200 dark:border-slate-800
+        transform -translate-x-full lg:translate-x-0
+        transition-transform duration-200">
+
+        <div class="h-full overflow-y-auto sidebar-scroll px-4 py-6">
+
+            <!-- Getting Started -->
+            <div class="mb-8">
+
+                <p class="px-3 mb-3 text-xs font-semibold uppercase tracking-wider text-slate-400">
+                    Getting Started
+                </p>
+
+                <nav class="space-y-1">
+
+                    <a href="/"
+                        class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium bg-indigo-50 text-indigo-700 dark:bg-indigo-500/10 dark:text-indigo-400">
+                        <span>⌂</span>
+                        Overview
+                    </a>
+
+                    <a href="/documentation/"
+                        class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800">
+                        <span>📚</span>
+                        All Documentation
+                    </a>
+
+                </nav>
+
+            </div>
+
+
+           <!-- Technologies -->
+<div class="mb-8">
+
+    <p class="px-3 mb-3 text-xs font-semibold uppercase tracking-wider text-slate-400">
+        Technologies
+    </p>
+
+    <nav class="space-y-2">
+
+        {% for workspace in workspaces %}
+
+        <details class="group"
+            {% if active_workspace and active_workspace.slug == workspace.slug %}
+                open
+            {% endif %}>
+
+            <summary class="flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg cursor-pointer list-none text-sm font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800">
+
+                <span class="flex items-center gap-3">
+                    <svg class="w-4 h-4 text-indigo-500" fill="none"
+                         stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-width="2" stroke-linecap="round"
+                              stroke-linejoin="round"
+                              d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/>
+                    </svg>
+
+                    {{ workspace.name }}
+                </span>
+
+                <svg class="w-4 h-4 transition-transform group-open:rotate-90"
+                     fill="none" stroke="currentColor"
+                     viewBox="0 0 24 24">
+                    <path stroke-width="2" stroke-linecap="round"
+                          stroke-linejoin="round"
+                          d="m9 18 6-6-6-6"/>
+                </svg>
+
+            </summary>
+
+            <!-- Topics -->
+            <div class="ml-5 mt-1 pl-3 border-l border-slate-200 dark:border-slate-800 space-y-1">
+
+                {% for topic in workspace.topics.all %}
+
+                <a href="{% url 'topic_detail' workspace.slug topic.slug %}"
+                   class="block px-3 py-2 rounded-lg text-sm transition
+                   {% if active_topic and active_topic.id == topic.id %}
+                       bg-indigo-50 text-indigo-700 dark:bg-indigo-500/10 dark:text-indigo-400 font-semibold
+                   {% else %}
+                       text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 hover:text-indigo-600
+                   {% endif %}">
+
+                    {{ topic.order }}. {{ topic.name }}
+
+                </a>
+
+                {% empty %}
+
+                <p class="px-3 py-2 text-xs text-slate-400">
+                    No topics available
+                </p>
+
+                {% endfor %}
+
+            </div>
+
+        </details>
+
+        {% empty %}
+
+        <p class="px-3 py-2 text-sm text-slate-400">
+            No workspaces available
+        </p>
+
+        {% endfor %}
+
+    </nav>
+
+</div>
+            <!-- Bottom -->
+            <div class="border-t border-slate-200 dark:border-slate-800 pt-5">
+
+                <a href="/settings/"
+                    class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800">
+                    ⚙️ Settings
+                </a>
+
+            </div>
+
+        </div>
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="pt-16 lg:pl-72 min-h-screen">
+
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 py-8">
+
+            {% block body %}
+            {% endblock %}
+
+        </div>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.30.0/prism.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.30.0/components/prism-python.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.30.0/components/prism-javascript.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.30.0/components/prism-css.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.30.0/components/prism-markup.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.30.0/components/prism-sql.min.js"></script>
+
+
+    <!-- Scripts -->
+    <script>
+
+        // Theme
+        const themeToggle = document.getElementById('themeToggle');
+        const sunIcon = document.getElementById('sunIcon');
+        const moonIcon = document.getElementById('moonIcon');
+
+        function updateIcons() {
+            const dark = document.documentElement.classList.contains('dark');
+
+            sunIcon.classList.toggle('hidden', !dark);
+            moonIcon.classList.toggle('hidden', dark);
+        }
+
+        updateIcons();
+
+        themeToggle.addEventListener('click', () => {
+
+            const dark = document.documentElement.classList.toggle('dark');
+
+            localStorage.setItem('theme', dark ? 'dark' : 'light');
+
+            updateIcons();
+        });
+
+
+        // Mobile Sidebar
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebarOverlay');
+        const toggle = document.getElementById('sidebarToggle');
+
+        function openSidebar() {
+            sidebar.classList.remove('-translate-x-full');
+            overlay.classList.remove('hidden');
+        }
+
+        function closeSidebar() {
+            sidebar.classList.add('-translate-x-full');
+            overlay.classList.add('hidden');
+        }
+
+        toggle.addEventListener('click', () => {
+            if (sidebar.classList.contains('-translate-x-full')) {
+                openSidebar();
+            } else {
+                closeSidebar();
+            }
+        });
+
+        overlay.addEventListener('click', closeSidebar);
+
+        window.addEventListener('resize', () => {
+            if (window.innerWidth >= 1024) {
+                closeSidebar();
+            }
+        });
+
+    </script>
+
+</body>
+</html>
