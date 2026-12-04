@@ -1,0 +1,46 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environment
+.venv/
+venv/
+env/
+
+# Environment Variables
+.env
+.env.*
+!.env.example
+
+# Django
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+
+# Static Files
+staticfiles/
+
+# Media Files (if stored locally)
+media/
+
+# Testing and Coverage
+.coverage
+htmlcov/
+.pytest_cache/
+
+# IDE and Editor
+.vscode/
+.idea/
+
+# Operating System
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Build Files
+build/
+dist/
+*.egg-info/
